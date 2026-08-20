@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.next-verify/
+out/
+.env
+.env.local
+.env.*.local
+!.env.example
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+supabase/.temp/
+data/raw/
+data/processed/
