@@ -14,6 +14,7 @@ const studentSchema = z.object({
   arrangement: z.enum(["onsite", "hybrid", "remote"]),
   minimumSalary: z.coerce.number().min(0).max(10000),
   weeklyHours: z.coerce.number().int().min(1).max(40),
+  experienceLevel: z.enum(["no_experience", "entry_level", "intermediate"]),
 });
 
 const days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const;
@@ -21,7 +22,7 @@ const days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"
 export async function saveStudentProfile(formData: FormData) {
   const { supabase, user } = await requireProfile("student");
   const parsed = studentSchema.safeParse({
-    university: formData.get("university"), course: formData.get("course"), studyLevel: formData.get("studyLevel"), location: formData.get("location"), distance: formData.get("distance"), jobType: formData.get("jobType"), arrangement: formData.get("arrangement"), minimumSalary: formData.get("minimumSalary"), weeklyHours: formData.get("weeklyHours"),
+    university: formData.get("university"), course: formData.get("course"), studyLevel: formData.get("studyLevel"), location: formData.get("location"), distance: formData.get("distance"), jobType: formData.get("jobType"), arrangement: formData.get("arrangement"), minimumSalary: formData.get("minimumSalary"), weeklyHours: formData.get("weeklyHours"), experienceLevel: formData.get("experienceLevel"),
   });
   if (!parsed.success) redirect("/student/profile?error=validation");
 
@@ -35,6 +36,7 @@ export async function saveStudentProfile(formData: FormData) {
     remote_preference: parsed.data.arrangement,
     minimum_salary: parsed.data.minimumSalary,
     preferred_weekly_hours: parsed.data.weeklyHours,
+    experience_level: parsed.data.experienceLevel,
   }).eq("id", user.id);
   if (error) redirect("/student/profile?error=save");
 
