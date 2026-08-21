@@ -21,6 +21,13 @@ function firstError(error: z.ZodError) {
   return error.issues[0]?.message ?? "Check the information and try again.";
 }
 
+function friendlyEmailError(error: { message: string; status?: number }) {
+  if (error.status === 429 || error.message.toLowerCase().includes("rate limit")) {
+    return "Too many authentication emails were requested. Wait before trying again, or log in if your account was already created.";
+  }
+  return error.message;
+}
+
 export async function login(_: AuthState, formData: FormData): Promise<AuthState> {
   const parsed = loginSchema.safeParse({
     email: formData.get("email"),
@@ -69,7 +76,7 @@ export async function register(_: AuthState, formData: FormData): Promise<AuthSt
     },
   });
 
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyEmailError(error) };
   if (!data.session) return { message: "Check your email to confirm your account, then log in." };
   redirect(`/${parsed.data.role}/dashboard`);
 }
@@ -82,7 +89,7 @@ export async function requestPasswordReset(_: AuthState, formData: FormData): Pr
   const { error } = await supabase.auth.resetPasswordForEmail(email.data, {
     redirectTo: `${siteUrl}/auth/callback?next=/student/dashboard`,
   });
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyEmailError(error) };
   return { message: "If that account exists, a password reset link is on its way." };
 }
 
