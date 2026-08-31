@@ -59,22 +59,6 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## Test accounts
-
-The configured hosted Supabase project contains these confirmed demonstration
-accounts:
-
-| Role | Email | Password | Current state |
-|---|---|---|---|
-| Student | `student.test@localshift-demo.com` | `StudentTest#2026!` | Registered student; profile onboarding incomplete |
-| Employer | `employer.test@localshift-demo.com` | `EmployerTest#2026!` | Registered and verified employer |
-| Administrator | `admin@gmail.com` | `AdminTest#2026!` | Confirmed administrator account |
-
-Use these accounts only for prototype development and functional testing. Do
-not reuse these passwords for personal accounts or a real production system.
-The employer has been verified and can publish active vacancies. The
-administrator account can access `/admin/dashboard`.
-
 ### Browser-extension hydration warnings
 
 If the Next.js development overlay reports a hydration mismatch containing an
